@@ -180,7 +180,10 @@ def build_cfd_heatmap(r, hm_field, Dt_ratio):
     fig.add_trace(go.Heatmap(
         x=x_vec, y=y_grid, z=C2D,
         colorscale="Turbo",
-        colorbar=dict(title=hm_field, tickfont=dict(color="white"), titlefont=dict(color="white")),
+        colorbar=dict(
+            title=dict(text=hm_field, font=dict(color="white")),
+            tickfont=dict(color="white")
+        ),
         hovertemplate="x: %{x:.2f}<br>Value: %{z:.2f}<extra></extra>"
     ))
 
